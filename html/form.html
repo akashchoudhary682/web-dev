@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+</head>
+<body>
+    <div style="height: auto;width; 100; background-color:lightgray;padding;20px;">
+    <h1>this is a form</h1>
+    <form action="submit" method="post">
+        <lable for="name">name:</lable>
+            <input type="text" id="name" name="name"><br><br>
+                <lable for="email">Email:</lable>
+                <input type="email" id="type" name="email"><br><br>
+                <lable for="password">password:</lable>
+                <input type="password" id="pass">
+                <br><br>
+                <lable for="phone no.">phone no.:</lable>
+                  <input type="number" id="number">
+                  <br><br>
+                   <lable for="age">age.:</lable>
+                          <input type="number" min="1"max="2">
+                <br><br>
+                  <lable for="gender">gender.:</lable>
+                     <input type="radio" name="gender" value="male">male
+                           <input type="radio" name="gender" value="female">female
+                              <input type="radio" name="gender" value="other">other
+                              <br><br>
+                              <lable>upload skills certificate:</lable>
+                              <input type="file" accept="application/pdf">
+                              <br><br>
+                              <label>experience</label>
+        <input type="range" min ="0" max="100">
+        <button>reset</button> 
+        <details>
+            <summary>click here to see more details</summary>
+            <p>this is the details section</p>
+        </details>
+        <details>
+                <input type="submit" value="submit"><br><br>
+                <button>reset</button>
+                </details>
+                </div>
+</body> 
+</html>

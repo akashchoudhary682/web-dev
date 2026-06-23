@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Page</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#ddd;
+        }
+
+        /* Top Navbar */
+
+        .navbar{
+            background:teal;
+            padding:20px;
+            text-align:right;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin:20px;
+            font-size:25px;
+        }
+
+        /* Main Section */
+
+        .container{
+            display:flex;
+            padding:10px;
+        }
+
+        /* Left Sidebar */
+
+        .sidebar{
+            width:30%;
+            background:#333;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .sidebar img{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+        }
+
+        .sidebar h2{
+            margin:20px 0;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            font-size:30px;
+            margin:20px 0;
+        }
+
+        /* Right Content */
+
+        .content{
+            width:70%;
+            margin-left:10px;
+        }
+
+        .box{
+            background:white;
+            padding:20px;
+            margin-bottom:20px;
+        }
+
+        .box h1{
+            margin-bottom:20px;
+        }
+
+        .row{
+            display:flex;
+            border-bottom:1px solid #ccc;
+            padding:15px 0;
+        }
+
+        .left{
+            width:30%;
+            font-size:25px;
+        }
+
+        .right{
+            width:70%;
+            color:gray;
+            font-size:22px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">Work</a>
+        <a href="#">Support</a>
+        <a href="#">Logout</a>
+    </div>
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <div class="sidebar">
+            <img  src="./media/Akash photo.JPG"alt="profile">
+            <h2>Akash choudhary</h2>        
+            <a href="#">Home</a>
+            <a href="#">Work</a>
+            <a href="#">Support</a>
+            <a href="#">Setting</a>
+            <a href="#">Signout</a>
+        </div>
+   
+        <!-- Right Side -->
+
+        <div class="content">
+
+            <!-- About Box -->
+
+            <div class="box">
+
+                <h1>About</h1>
+
+                <div class="row">
+                    <div class="left">Full Name</div>
+                    <div class="right">Akash choudhary</div>
+                </div>
+
+                <div class="row">
+                    <div class="left">Email</div>
+                    <div class="right">abc@gmail.com</div>
+                </div>
+
+                <div class="row">
+                    <div class="left">Phone</div>
+                    <div class="right">********8182</div>
+                </div>
+
+                <div class="row">
+                    <div class="left">Address</div>
+                    <div class="right">Muzzafarnagar</div>
+                </div>
+
+            </div>
+
+            <!-- Project Box -->
+
+            <div class="box">
+
+                <h1>Recent Projects</h1>
+
+                <div class="row">
+                    <div class="left">project name</div>
+                    <div class="right">Project Description</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+</body>
+</html>
