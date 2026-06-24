@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Byte SOLUTIONS — Innovate. Transform. Scale.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f0ff',
+                            100: '#e0e0ff',
+                            200: '#c4b5fd',
+                            300: '#a78bfa',
+                            400: '#8b5cf6',
+                            500: '#7c3aed',
+                            600: '#6d28d9',
+                            700: '#5b21b6',
+                            800: '#4c1d95',
+                            900: '#2e1065',
+                        },
+                        cyber: {
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            cyan: '#06b6d4',
+                            pink: '#ec4899',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #09090b; color: #fff; overflow-x: hidden; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #3b82f6, #8b5cf6); border-radius: 3px; }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-alt {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            background: rgba(24, 24, 27, 0.6);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.3), rgba(139,92,246,0.3), rgba(236,72,153,0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6), 0 0 80px rgba(59, 130, 246, 0.2); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes node-pulse {
+            0%, 100% { r: 4; opacity: 0.6; }
+            50% { r: 7; opacity: 1; }
+        }
+        @keyframes line-draw {
+            from { stroke-dashoffset: 200; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-fade-in-left { animation: fadeInLeft 0.8s ease-out forwards; }
+        .animate-fade-in-right { animation: fadeInRight 0.8s ease-out forwards; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-gradient { background-size: 200% 200%; animation: gradient-shift 4s ease infinite; }
+        .animate-orbit { animation: orbit 20s linear infinite; }
+        .animate-spin-slow { animation: spin-slow 30s linear infinite; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Service Card Hover */
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+        }
+        .service-card:hover .service-arrow {
+            transform: translateX(4px);
+            opacity: 1;
+        }
+        .service-icon {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-arrow {
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+
+        /* Tech Stack Grid */
+        .tech-item {
+            transition: all 0.3s ease;
+        }
+        .tech-item:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Nav Link */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #a78bfa;
+        }
+
+        /* Stat Counter */
+        .stat-card {
+            transition: all 0.4s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        /* Process Step */
+        .process-step {
+            transition: all 0.4s ease;
+        }
+        .process-step:hover {
+            transform: translateX(8px);
+        }
+        .process-step:hover .step-number {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #fff;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            transition: all 0.5s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        /* CTA Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #7c3aed 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            border-color: rgba(139, 92, 246, 0.6);
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Logo SVG Animation */
+        .logo-cube {
+            animation: float 4s ease-in-out infinite;
+        }
+        .logo-node {
+            animation: node-pulse 3s ease-in-out infinite;
+        }
+        .logo-line {
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: line-draw 2s ease forwards;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Glow dot */
+        .glow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8b5cf6;
+            box-shadow: 0 0 10px #8b5cf6, 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Input focus */
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="font-inter">
+
+    <!-- Background Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px]"></div>
+        <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-1/4 left-1/2 w-[400px] h-[400px] bg-pink-600/3 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group rounded-full px-2 py-1 transition-all duration-300 hover:bg-zinc-800/50" aria-label="Go to home section">
+                    <svg width="40" height="40" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="60" y2="60">
+                                <stop offset="0%" stop-color="#3b82f6"/>
+                                <stop offset="100%" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                        <rect class="logo-cube" x="8" y="8" width="18" height="18" rx="3" fill="url(#logoGrad)" opacity="0.9"/>
+                        <rect class="logo-cube" x="34" y="34" width="18" height="18" rx="3" fill="url(#logoGrad)" opacity="0.6"/>
+                        <rect x="34" y="8" width="18" height="18" rx="3" fill="url(#logoGrad)" opacity="0.3"/>
+                        <rect x="8" y="34" width="18" height="18" rx="3" fill="url(#logoGrad)" opacity="0.15"/>
+                        <line class="logo-line" x1="26" y1="17" x2="34" y2="17" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.5"/>
+                        <line class="logo-line" x1="17" y1="26" x2="17" y2="34" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.5" style="animation-delay:0.3s"/>
+                        <circle class="logo-node" cx="30" cy="30" r="5" fill="url(#logoGrad)"/>
+                        <circle class="logo-node" cx="43" cy="17" r="3" fill="#8b5cf6" opacity="0.7" style="animation-delay:1s"/>
+                        <circle class="logo-node" cx="17" cy="43" r="3" fill="#3b82f6" opacity="0.7" style="animation-delay:2s"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-lg font-bold tracking-tight text-white transition-colors group-hover:text-brand-400">Digital Byte</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.35em] text-zinc-400">SOLUTIONS</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-zinc-300">Home</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-zinc-300">Services</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-zinc-300">About</a>
+                    <a href="#technologies" class="nav-link text-sm font-medium text-zinc-300">Technologies</a>
+                    <a href="#process" class="nav-link text-sm font-medium text-zinc-300">Process</a>
+                    <a href="#testimonials" class="nav-link text-sm font-medium text-zinc-300">Testimonials</a>
+                    <a href="#contact" class="btn-primary text-sm font-semibold text-white px-6 py-2.5 rounded-full inline-flex items-center gap-2">
+                        Get Started <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="lg:hidden text-zinc-300 p-2 rounded-xl hover:bg-zinc-800/50 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-80 max-w-full z-[60] bg-zinc-900/95 backdrop-blur-xl border-l border-zinc-800">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-10">
+                <span class="text-lg font-bold text-white">Menu</span>
+                <button id="closeMenu" class="p-2 rounded-xl hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-zinc-400"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="#home" class="mobile-link text-lg font-medium text-zinc-300 py-3 px-4 rounded-xl hover:bg-zinc-800/50 transition-colors">Home</a>
+                <a href="#services" class="mobile-link text-lg font-medium text-zinc-300 py-3 px-4 rounded-xl hover:bg-zinc-800/50 transition-colors">Services</a>
+                <a href="#about" class="mobile-link text-lg font-medium text-zinc-300 py-3 px-4 rounded-xl hover:bg-zinc-800/50 transition-colors">About</a>
+                <a href="#technologies" class="mobile-link text-lg font-medium text-zinc-300 py-3 px-4 rounded-xl hover:bg-zinc-800/50 transition-colors">Technologies</a>
+                <a href="#process" class="mobile-link text-lg font-medium text-zinc-300 py-3 px-4 rounded-xl hover:bg-zinc-800/50 transition-colors">Process</a>
+                <a href="#testimonials" class="mobile-link text-lg font-medium text-zinc-300 py-3 px-4 rounded-xl hover:bg-zinc-800/50 transition-colors">Testimonials</a>
+                <a href="#contact" class="btn-primary text-center text-lg font-semibold text-white py-3 px-6 rounded-full mt-4">Get Started</a>
+            </div>
+        </div>
+    </div>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[55] hidden"></div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Hero Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px]">
+                <div class="absolute inset-0 rounded-full" style="background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);"></div>
+                <div class="absolute inset-10 rounded-full animate-spin-slow" style="background: conic-gradient(from 0deg, transparent 0%, rgba(139,92,246,0.1) 25%, transparent 50%);"></div>
+            </div>
+            <!-- Grid pattern -->
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+        </div>
+
+        <!-- Floating Particles -->
+        <div class="particle w-1 h-1 bg-blue-400/40 top-[20%] left-[15%] animate-float" style="animation-delay:0s"></div>
+        <div class="particle w-1.5 h-1.5 bg-purple-400/30 top-[30%] right-[20%] animate-float" style="animation-delay:1s"></div>
+        <div class="particle w-1 h-1 bg-cyan-400/30 bottom-[30%] left-[25%] animate-float" style="animation-delay:2s"></div>
+        <div class="particle w-2 h-2 bg-purple-500/20 top-[60%] right-[15%] animate-float" style="animation-delay:3s"></div>
+        <div class="particle w-1 h-1 bg-blue-300/30 top-[15%] right-[35%] animate-float" style="animation-delay:4s"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 backdrop-blur-sm mb-8 animate-fade-in-up opacity-0" style="animation-fill-mode:forwards">
+                        <div class="glow-dot"></div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Pioneering Digital Excellence</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[0.95] tracking-tight mb-6 animate-fade-in-up opacity-0 delay-100" style="animation-fill-mode:forwards">
+                        We Build
+                        <span class="gradient-text block mt-1">Digital</span>
+                        <span class="gradient-text">Futures</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl font-light text-zinc-400 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10 animate-fade-in-up opacity-0 delay-200" style="animation-fill-mode:forwards">
+                        From AI-driven solutions to full-stack development, we engineer the technology that propels businesses into tomorrow.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up opacity-0 delay-300" style="animation-fill-mode:forwards">
+                        <a href="#contact" class="btn-primary text-sm font-semibold text-white px-8 py-4 rounded-full inline-flex items-center justify-center gap-2">
+                            Start Your Project
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#services" class="btn-secondary text-sm font-semibold text-zinc-300 px-8 py-4 rounded-full inline-flex items-center justify-center gap-2">
+                            Explore Services
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="flex items-center gap-8 mt-12 justify-center lg:justify-start animate-fade-in-up opacity-0 delay-400" style="animation-fill-mode:forwards">
+                        <div>
+                            <div class="text-2xl font-bold text-white">150<span class="text-brand-400">+</span></div>
+                            <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Projects</div>
+                        </div>
+                        <div class="w-px h-10 bg-zinc-800"></div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">50<span class="text-brand-400">+</span></div>
+                            <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Clients</div>
+                        </div>
+                        <div class="w-px h-10 bg-zinc-800"></div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">99<span class="text-brand-400">%</span></div>
+                            <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="relative flex justify-center items-center animate-fade-in-right opacity-0 delay-300" style="animation-fill-mode:forwards">
+                    <div class="relative w-80 h-80 md:w-96 md:h-96">
+                        <!-- Central Orbit System -->
+                        <div class="absolute inset-0 rounded-full animate-spin-slow" style="border: 1px dashed rgba(139,92,246,0.15);"></div>
+                        <div class="absolute inset-6 rounded-full" style="border: 1px solid rgba(59,130,246,0.1); animation: spin-slow 25s linear infinite reverse;"></div>
+                        <div class="absolute inset-12 rounded-full" style="border: 1px dashed rgba(139,92,246,0.1); animation: spin-slow 20s linear infinite;"></div>
+
+                        <!-- Center Logo -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-28 h-28 rounded-3xl animate-pulse-glow flex items-center justify-center" style="background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2)); border: 1px solid rgba(139,92,246,0.3);">
+                                <svg width="48" height="48" viewBox="0 0 60 60" fill="none">
+                                    <defs>
+                                        <linearGradient id="centerGrad" x1="0" y1="0" x2="60" y2="60">
+                                            <stop offset="0%" stop-color="#3b82f6"/>
+                                            <stop offset="100%" stop-color="#8b5cf6"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="8" y="8" width="18" height="18" rx="3" fill="url(#centerGrad)"/>
+                                    <rect x="34" y="34" width="18" height="18" rx="3" fill="url(#centerGrad)" opacity="0.6"/>
+                                    <circle cx="30" cy="30" r="5" fill="url(#centerGrad)"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Orbiting Icons -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="animate-orbit" style="animation-duration: 15s;">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                                    <i data-lucide="brain" class="w-5 h-5 text-purple-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="animate-orbit" style="animation-duration: 18s; animation-delay: -6s;">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                                    <i data-lucide="cloud" class="w-5 h-5 text-blue-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="animate-orbit" style="animation-duration: 22s; animation-delay: -12s;">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                                    <i data-lucide="code-2" class="w-5 h-5 text-cyan-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="animate-orbit" style="animation-duration: 16s; animation-delay: -3s;">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-pink-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="animate-orbit" style="animation-duration: 20s; animation-delay: -9s;">
+                                <div class="w-12 h-12 rounded-2xl bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                                    <i data-lucide="megaphone" class="w-5 h-5 text-orange-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[10px] uppercase tracking-widest text-zinc-600 font-medium">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-600"></i>
+        </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <section class="relative py-8 border-y border-zinc-800/50 overflow-hidden">
+        <div class="flex animate-marquee whitespace-nowrap">
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>Digital Marketing</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span>Cloud Computing</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-purple"></span>AI & Machine Learning</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan"></span>Data Science</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-pink"></span>MERN Full Stack</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-300"></span>Python Full Stack</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span>Java Full Stack</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>Digital Marketing</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span>Cloud Computing</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-purple"></span>AI & Machine Learning</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan"></span>Data Science</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-pink"></span>MERN Full Stack</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-300"></span>Python Full Stack</span>
+            <span class="mx-8 text-sm font-semibold text-zinc-700 uppercase tracking-widest flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span>Java Full Stack</span>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="relative py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 mb-6">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Our Services</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                    Comprehensive <span class="gradient-text">Digital Solutions</span>
+                </h2>
+                <p class="text-lg font-light text-zinc-400 leading-relaxed">
+                    Seven pillars of expertise. One unified mission — to transform your business through cutting-edge technology and strategic innovation.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+                <!-- Service 1: Digital Marketing -->
+                <div class="service-card gradient-border p-8 md:p-10 group reveal">
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(249,115,22,0.05)); border: 1px solid rgba(249,115,22,0.2);">
+                        <i data-lucide="megaphone" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Digital Marketing</h3>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">Data-driven SEO, SEM, social media strategy, and content marketing that amplifies your brand presence and drives measurable ROI.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">SEO</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">PPC</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Social Media</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Analytics</span>
+                    </div>
+                    <a href="media/course-downloads/digital-marketing.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors">
+                        <span>Download Course</span>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: Cloud Computing -->
+                <div class="service-card gradient-border p-8 md:p-10 group reveal" style="transition-delay: 0.1s">
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); border: 1px solid rgba(59,130,246,0.2);">
+                        <i data-lucide="cloud" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Cloud Computing</h3>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">Scalable cloud architecture on AWS, Azure, and GCP. Migration, optimization, and managed services for enterprise-grade infrastructure.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">AWS</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Azure</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">GCP</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">DevOps</span>
+                    </div>
+                    <a href="media/course-downloads/cloud-computing.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors">
+                        <span>Download Course</span>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: AI & ML -->
+                <div class="service-card gradient-border p-8 md:p-10 group reveal" style="transition-delay: 0.2s">
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05)); border: 1px solid rgba(139,92,246,0.2);">
+                        <i data-lucide="brain" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight mb-3 text-white">AI & Machine Learning</h3>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">Custom ML models, NLP, computer vision, and intelligent automation that turn raw data into predictive insights and autonomous systems.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Deep Learning</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">NLP</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Computer Vision</span>
+                    </div>
+                    <a href="media/course-downloads/ai-ml.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors">
+                        <span>Download Course</span>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4: Data Science -->
+                <div class="service-card gradient-border p-8 md:p-10 group reveal">
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(6,182,212,0.05)); border: 1px solid rgba(6,182,212,0.2);">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Data Science</h3>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">Advanced analytics, data visualization, statistical modeling, and ETL pipelines that unlock hidden patterns and drive strategic decisions.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Analytics</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Visualization</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">ETL</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Big Data</span>
+                    </div>
+                    <a href="media/course-downloads/data-science.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors">
+                        <span>Download Course</span>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5: MERN Full Stack -->
+                <div class="service-card gradient-border p-8 md:p-10 group reveal" style="transition-delay: 0.1s">
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)); border: 1px solid rgba(16,185,129,0.2);">
+                        <i data-lucide="code-2" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight mb-3 text-white">MERN Full Stack</h3>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">End-to-end web applications with MongoDB, Express, React, and Node.js — built for performance, scalability, and exceptional UX.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">MongoDB</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Express</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">React</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Node.js</span>
+                    </div>
+                    <a href="media/course-downloads/mern-full-stack.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors">
+                        <span>Download Course</span>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6: Python Full Stack -->
+                <div class="service-card gradient-border p-8 md:p-10 group reveal" style="transition-delay: 0.2s">
+                    <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(234,179,8,0.15), rgba(234,179,8,0.05)); border: 1px solid rgba(234,179,8,0.2);">
+                        <i data-lucide="terminal" class="w-6 h-6 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Python Full Stack</h3>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">Django & Flask backends with modern frontends — ideal for data-intensive apps, APIs, and rapid prototyping with clean architecture.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Django</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Flask</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">FastAPI</span>
+                        <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">REST</span>
+                    </div>
+                    <a href="media/course-downloads/python-full-stack.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium hover:text-brand-300 transition-colors">
+                        <span>Download Course</span>
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 7: Java Full Stack - Featured -->
+            <div class="mt-8 reveal">
+                <div class="service-card gradient-border p-8 md:p-12 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 rounded-full" style="background: radial-gradient(circle, rgba(236,72,153,0.08) 0%, transparent 70%);"></div>
+                    <div class="relative flex flex-col lg:flex-row lg:items-center gap-8">
+                        <div class="service-icon w-14 h-14 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(236,72,153,0.05)); border: 1px solid rgba(236,72,153,0.2);">
+                            <i data-lucide="coffee" class="w-6 h-6 text-pink-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Java Full Stack Development</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed mb-4">Enterprise-grade applications with Spring Boot, Hibernate, and Angular/React — delivering robust, secure, and high-performance systems for mission-critical operations.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Spring Boot</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Hibernate</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Microservices</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Angular</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">React</span>
+                                <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-zinc-800/80 text-zinc-400">Kafka</span>
+                            </div>
+                        </div>
+                        <a href="media/course-downloads/java-full-stack.txt" download class="inline-flex items-center gap-2 text-brand-400 text-sm font-medium shrink-0 hover:text-brand-300 transition-colors">
+                            <span>Download Course</span>
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="relative py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Visual -->
+                <div class="relative reveal">
+                    <div class="relative rounded-3xl overflow-hidden" style="background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(139,92,246,0.05)); border: 1px solid rgba(139,92,246,0.1);">
+                        <img src="https://picsum.photos/seed/digitalbyte-office/700/500.jpg" alt="Digital Byte Office" class="w-full h-80 md:h-[450px] object-cover opacity-60 mix-blend-luminosity">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, #09090b 0%, transparent 60%);"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="gradient-border p-4 text-center" style="border-radius:16px">
+                                    <div class="text-2xl font-bold gradient-text">5+</div>
+                                    <div class="text-[11px] text-zinc-500 font-medium uppercase tracking-wider mt-1">Years</div>
+                                </div>
+                                <div class="gradient-border p-4 text-center" style="border-radius:16px">
+                                    <div class="text-2xl font-bold gradient-text">30+</div>
+                                    <div class="text-[11px] text-zinc-500 font-medium uppercase tracking-wider mt-1">Engineers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative -->
+                    <div class="absolute -top-4 -right-4 w-24 h-24 rounded-2xl border border-brand-500/20 -z-10"></div>
+                    <div class="absolute -bottom-4 -left-4 w-32 h-32 rounded-2xl border border-blue-500/10 -z-10"></div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="reveal" style="transition-delay: 0.2s">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 mb-6">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-brand-400"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">About Us</span>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                        Engineering <span class="gradient-text">Tomorrow's</span> Technology
+                    </h2>
+                    <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 mb-6">
+                        <svg width="34" height="34" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                            <defs>
+                                <linearGradient id="aboutLogoGrad" x1="0" y1="0" x2="60" y2="60">
+                                    <stop offset="0%" stop-color="#3b82f6"/>
+                                    <stop offset="100%" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="8" y="8" width="18" height="18" rx="3" fill="url(#aboutLogoGrad)" opacity="0.9"/>
+                            <rect x="34" y="34" width="18" height="18" rx="3" fill="url(#aboutLogoGrad)" opacity="0.6"/>
+                            <circle cx="30" cy="30" r="5" fill="url(#aboutLogoGrad)"/>
+                        </svg>
+                        <div class="flex flex-col leading-none">
+                            <span class="text-sm font-semibold text-white">Digital Byte</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.3em] text-zinc-400">SOLUTIONS</span>
+                        </div>
+                    </div>
+                    <p class="text-lg font-light text-zinc-400 leading-relaxed mb-6">
+                        Digital Byte SOLUTIONS was founded with a singular vision — to bridge the gap between cutting-edge technology and real-world business impact. We are a team of engineers, data scientists, and digital strategists who believe in the transformative power of technology.
+                    </p>
+                    <p class="text-base font-light text-zinc-500 leading-relaxed mb-8">
+                        From startups disrupting industries to enterprises modernizing legacy systems, we bring deep technical expertise and a product mindset to every engagement. Our multidisciplinary approach ensures that every solution is not just technically sound but strategically aligned with your business goals.
+                    </p>
+
+                    <!-- Values -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="target" class="w-4 h-4 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Mission-Driven</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">Every line of code serves a purpose</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cyber-blue/10 border border-cyber-blue/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Quality First</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">Rigorous testing & best practices</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Innovation</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">Staying ahead of the curve</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cyber-pink/10 border border-cyber-pink/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="handshake" class="w-4 h-4 text-pink-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Partnership</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">Your success is our success</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS SECTION ==================== -->
+    <section class="relative py-20 border-y border-zinc-800/50">
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(59,130,246,0.03), rgba(139,92,246,0.03));"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card gradient-border p-6 md:p-8 text-center" style="border-radius:20px">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text mb-2" data-count="150">0+</div>
+                    <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Projects Delivered</div>
+                </div>
+                <div class="stat-card gradient-border p-6 md:p-8 text-center" style="border-radius:20px">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text mb-2" data-count="50">0+</div>
+                    <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Happy Clients</div>
+                </div>
+                <div class="stat-card gradient-border p-6 md:p-8 text-center" style="border-radius:20px">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text mb-2" data-count="30">0+</div>
+                    <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Team Members</div>
+                </div>
+                <div class="stat-card gradient-border p-6 md:p-8 text-center" style="border-radius:20px">
+                    <div class="text-3xl md:text-4xl font-bold gradient-text mb-2" data-count="7">0</div>
+                    <div class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Service Domains</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TECHNOLOGIES SECTION ==================== -->
+    <section id="technologies" class="relative py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 mb-6">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Tech Stack</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                    Powered by <span class="gradient-text">Best-in-Class</span> Technologies
+                </h2>
+                <p class="text-lg font-light text-zinc-400 leading-relaxed">
+                    We leverage the most powerful tools and frameworks to build solutions that stand the test of scale.
+                </p>
+            </div>
+
+            <!-- Tech Categories -->
+            <div class="space-y-8">
+                <!-- Frontend -->
+                <div class="reveal">
+                    <h3 class="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-2">
+                        <i data-lucide="monitor" class="w-4 h-4 text-brand-400"></i> Frontend
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">React</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Angular</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Next.js</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Vue.js</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">TypeScript</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Tailwind</span></div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="reveal" style="transition-delay:0.1s">
+                    <h3 class="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-2">
+                        <i data-lucide="server" class="w-4 h-4 text-cyber-blue"></i> Backend
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Node.js</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Python</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Java</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Spring Boot</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Django</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Express</span></div>
+                    </div>
+                </div>
+
+                <!-- Data & AI -->
+                <div class="reveal" style="transition-delay:0.2s">
+                    <h3 class="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-2">
+                        <i data-lucide="brain" class="w-4 h-4 text-cyber-purple"></i> Data & AI
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">TensorFlow</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">PyTorch</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Scikit-learn</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Pandas</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Spark</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">OpenCV</span></div>
+                    </div>
+                </div>
+
+                <!-- Cloud & DevOps -->
+                <div class="reveal" style="transition-delay:0.3s">
+                    <h3 class="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-2">
+                        <i data-lucide="cloud" class="w-4 h-4 text-cyber-cyan"></i> Cloud & DevOps
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">AWS</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Azure</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">GCP</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Docker</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Kubernetes</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">CI/CD</span></div>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="reveal" style="transition-delay:0.4s">
+                    <h3 class="text-sm font-semibold uppercase tracking-widest text-zinc-500 mb-4 flex items-center gap-2">
+                        <i data-lucide="database" class="w-4 h-4 text-cyber-pink"></i> Databases
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">MongoDB</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">PostgreSQL</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">MySQL</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Redis</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Elasticsearch</span></div>
+                        <div class="tech-item gradient-border p-4 text-center cursor-default" style="border-radius:16px"><span class="text-sm font-medium text-zinc-300">Firebase</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROCESS SECTION ==================== -->
+    <section id="process" class="relative py-24 md:py-32 border-t border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Left Header -->
+                <div class="lg:sticky lg:top-32 reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 mb-6">
+                        <i data-lucide="git-branch" class="w-3.5 h-3.5 text-brand-400"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Our Process</span>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                        From Idea to <span class="gradient-text">Deployment</span>
+                    </h2>
+                    <p class="text-lg font-light text-zinc-400 leading-relaxed mb-8">
+                        A battle-tested methodology that ensures every project is delivered on time, on budget, and beyond expectations.
+                    </p>
+                    <div class="gradient-border p-6" style="border-radius:20px">
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">Average Timeline</div>
+                                <div class="text-xs text-zinc-500">6-12 weeks per project phase</div>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+                            <div class="h-full rounded-full animate-gradient" style="width: 75%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899); background-size: 200% 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Steps -->
+                <div class="space-y-6">
+                    <div class="process-step gradient-border p-6 md:p-8 flex gap-6 reveal" style="border-radius:20px">
+                        <div class="step-number w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 text-lg font-bold text-zinc-400 transition-all duration-300">01</div>
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white mb-2">Discovery & Strategy</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed">Deep-dive workshops to understand your business, users, and technical landscape. We define clear objectives, KPIs, and a strategic roadmap.</p>
+                        </div>
+                    </div>
+                    <div class="process-step gradient-border p-6 md:p-8 flex gap-6 reveal" style="border-radius:20px; transition-delay:0.1s">
+                        <div class="step-number w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 text-lg font-bold text-zinc-400 transition-all duration-300">02</div>
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white mb-2">Architecture & Design</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed">System architecture, UI/UX wireframes, database schema, and API design — all documented and validated before a single line of code is written.</p>
+                        </div>
+                    </div>
+                    <div class="process-step gradient-border p-6 md:p-8 flex gap-6 reveal" style="border-radius:20px; transition-delay:0.2s">
+                        <div class="step-number w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 text-lg font-bold text-zinc-400 transition-all duration-300">03</div>
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white mb-2">Agile Development</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed">Sprint-based development with continuous integration, code reviews, and weekly demos. You stay informed and in control throughout.</p>
+                        </div>
+                    </div>
+                    <div class="process-step gradient-border p-6 md:p-8 flex gap-6 reveal" style="border-radius:20px; transition-delay:0.3s">
+                        <div class="step-number w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 text-lg font-bold text-zinc-400 transition-all duration-300">04</div>
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white mb-2">Testing & QA</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed">Comprehensive testing — unit, integration, E2E, performance, and security audits. We catch issues before your users do.</p>
+                        </div>
+                    </div>
+                    <div class="process-step gradient-border p-6 md:p-8 flex gap-6 reveal" style="border-radius:20px; transition-delay:0.4s">
+                        <div class="step-number w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 text-lg font-bold text-zinc-400 transition-all duration-300">05</div>
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white mb-2">Deployment & DevOps</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed">Zero-downtime deployments, containerization, monitoring, and auto-scaling. Your application is production-ready from day one.</p>
+                        </div>
+                    </div>
+                    <div class="process-step gradient-border p-6 md:p-8 flex gap-6 reveal" style="border-radius:20px; transition-delay:0.5s">
+                        <div class="step-number w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center shrink-0 text-lg font-bold text-zinc-400 transition-all duration-300">06</div>
+                        <div>
+                            <h3 class="text-lg font-bold tracking-tight text-white mb-2">Support & Evolution</h3>
+                            <p class="text-sm font-light text-zinc-400 leading-relaxed">Ongoing maintenance, performance optimization, feature iterations, and 24/7 monitoring. We grow with your business.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS SECTION ==================== -->
+    <section id="testimonials" class="relative py-24 md:py-32 border-t border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 mb-6">
+                    <i data-lucide="message-square" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Testimonials</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                    Trusted by <span class="gradient-text">Industry Leaders</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card gradient-border p-8" style="border-radius:20px">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    </div>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">"Digital Byte transformed our entire digital infrastructure. Their MERN stack team delivered a platform that handles 10x our original traffic with zero downtime. Exceptional work."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="https://picsum.photos/seed/person1/80/80.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Rajesh Kumar</div>
+                            <div class="text-xs text-zinc-500">CTO, FinServe India</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card gradient-border p-8" style="border-radius:20px">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    </div>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">"Their AI/ML team built a predictive analytics engine that reduced our churn by 34%. The data science expertise here is truly world-class. They don't just code — they solve problems."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="https://picsum.photos/seed/person2/80/80.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Sarah Chen</div>
+                            <div class="text-xs text-zinc-500">VP Engineering, DataFlow Inc</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card gradient-border p-8" style="border-radius:20px">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    </div>
+                    <p class="text-sm font-light text-zinc-400 leading-relaxed mb-6">"From cloud migration to our digital marketing overhaul, Digital Byte handled everything seamlessly. Our leads increased 280% in 6 months. Best investment we've made."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img src="https://picsum.photos/seed/person3/80/80.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Michael Torres</div>
+                            <div class="text-xs text-zinc-500">CEO, GrowthBase Labs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="relative py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative gradient-border p-12 md:p-20 text-center overflow-hidden reveal" style="border-radius:32px">
+                <!-- Background Glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px]" style="background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);"></div>
+                <div class="absolute top-0 right-0 w-64 h-64" style="background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+                        Ready to <span class="gradient-text">Build</span> Something<br>Extraordinary?
+                    </h2>
+                    <p class="text-lg font-light text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-10">
+                        Let's discuss your project. Our team is ready to turn your vision into a high-performance digital reality.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#contact" class="btn-primary text-sm font-semibold text-white px-10 py-4 rounded-full inline-flex items-center justify-center gap-2">
+                            Schedule a Call
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="mailto:hr@digitalbyte.com" class="btn-secondary text-sm font-semibold text-zinc-300 px-10 py-4 rounded-full inline-flex items-center justify-center gap-2">
+                            Email Us
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="relative py-24 md:py-32 border-t border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Left Info -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 mb-6">
+                        <i data-lucide="send" class="w-3.5 h-3.5 text-brand-400"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Contact Us</span>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                        Let's Start a <span class="gradient-text">Conversation</span>
+                    </h2>
+                    <p class="text-lg font-light text-zinc-400 leading-relaxed mb-10">
+                        Whether you have a detailed RFP or just a rough idea, we'd love to hear from you. Every great project starts with a conversation.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Email</h4>
+                                <p class="text-sm text-zinc-400">hr@digitalbyte.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyber-blue/10 border border-cyber-blue/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Phone</h4>
+                                <p class="text-sm text-zinc-400">9028370602</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Location</h4>
+                                <p class="text-sm text-zinc-400">GMS Road Dehradun</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="flex items-center gap-3 mt-10">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-zinc-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="twitter" class="w-4 h-4 text-zinc-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="github" class="w-4 h-4 text-zinc-400"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4 text-zinc-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="reveal" style="transition-delay:0.2s">
+                    <form id="contactForm" class="gradient-border p-8 md:p-10 space-y-6" style="border-radius:24px">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Name</label>
+                                <input type="text" placeholder="John Doe" class="form-input w-full px-4 py-3 rounded-xl bg-zinc-900/50 border border-zinc-800 text-white text-sm placeholder:text-zinc-600" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Email</label>
+                                <input type="email" placeholder="john@company.com" class="form-input w-full px-4 py-3 rounded-xl bg-zinc-900/50 border border-zinc-800 text-white text-sm placeholder:text-zinc-600" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Service Interested In</label>
+                            <select class="form-input w-full px-4 py-3 rounded-xl bg-zinc-900/50 border border-zinc-800 text-white text-sm appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2371717a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;">
+                                <option value="" class="bg-zinc-900">Select a service</option>
+                                <option value="dm" class="bg-zinc-900">Digital Marketing</option>
+                                <option value="cloud" class="bg-zinc-900">Cloud Computing</option>
+                                <option value="aiml" class="bg-zinc-900">AI & Machine Learning</option>
+                                <option value="ds" class="bg-zinc-900">Data Science</option>
+                                <option value="mern" class="bg-zinc-900">MERN Full Stack</option>
+                                <option value="python" class="bg-zinc-900">Python Full Stack</option>
+                                <option value="java" class="bg-zinc-900">Java Full Stack</option>
+                                <option value="other" class="bg-zinc-900">Other / Multiple</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Budget Range</label>
+                            <select class="form-input w-full px-4 py-3 rounded-xl bg-zinc-900/50 border border-zinc-800 text-white text-sm appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2371717a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;">
+                                <option value="" class="bg-zinc-900">Select budget range</option>
+                                <option value="10k" class="bg-zinc-900">$1,000 - $5,000</option>
+                                <option value="50k" class="bg-zinc-900">$5,000 - $15,000</option>
+                                <option value="15k" class="bg-zinc-900">$15,000 - $50,000</option>
+                                <option value="50k+" class="bg-zinc-900">$50,000+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Project Details</label>
+                            <textarea rows="4" placeholder="Tell us about your project, goals, and timeline..." class="form-input w-full px-4 py-3 rounded-xl bg-zinc-900/50 border border-zinc-800 text-white text-sm placeholder:text-zinc-600 resize-none" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full text-sm font-semibold text-white py-4 rounded-xl flex items-center justify-center gap-2">
+                            <span id="submitText">Send Message</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4" id="submitIcon"></i>
+                            <svg id="submitSpinner" class="hidden w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative border-t border-zinc-800/50 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
+                <!-- Brand -->
+                <div class="col-span-2 md:col-span-4 lg:col-span-2 mb-4 lg:mb-0">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <svg width="32" height="32" viewBox="0 0 60 60" fill="none" class="shrink-0">
+                            <defs>
+                                <linearGradient id="footerGrad" x1="0" y1="0" x2="60" y2="60">
+                                    <stop offset="0%" stop-color="#3b82f6"/>
+                                    <stop offset="100%" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="8" y="8" width="18" height="18" rx="3" fill="url(#footerGrad)"/>
+                            <rect x="34" y="34" width="18" height="18" rx="3" fill="url(#footerGrad)" opacity="0.6"/>
+                            <circle cx="30" cy="30" r="5" fill="url(#footerGrad)"/>
+                        </svg>
+                        <div class="flex flex-col leading-none">
+                            <span class="text-base font-bold text-white">Digital Byte</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.3em] text-zinc-500">SOLUTIONS</span>
+                        </div>
+                    </a>
+                    <p class="text-sm font-light text-zinc-500 leading-relaxed max-w-sm mb-6">
+                        Engineering next-generation digital solutions. From AI to full-stack, we build the technology that drives businesses forward.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="linkedin" class="w-3.5 h-3.5 text-zinc-500"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="twitter" class="w-3.5 h-3.5 text-zinc-500"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="github" class="w-3.5 h-3.5 text-zinc-500"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center hover:bg-zinc-800 hover:border-brand-500/30 transition-all">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5 text-zinc-500"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Digital Marketing</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Cloud Computing</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">AI & ML</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Data Science</a></li>
+                    </ul>
+                </div>
+
+                <!-- Development -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">Development</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">MERN Stack</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Python Stack</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Java Stack</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">API Development</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">About</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-sm text-zinc-500 hover:text-brand-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-zinc-800/50 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-zinc-600">© 2025 Digital Byte SOLUTIONS. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Terms of Service</a>
+                    <a href="#" class="text-xs text-zinc-600 hover:text-zinc-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-8 right-8 z-[70] gradient-border p-4 pr-6 flex items-center gap-3" style="border-radius:16px">
+        <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+        </div>
+        <div>
+            <div class="text-sm font-semibold text-white">Message Sent!</div>
+            <div class="text-xs text-zinc-400">We'll get back to you within 24 hours.</div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-8 left-8 z-50 w-10 h-10 rounded-xl bg-zinc-800/80 border border-zinc-700/50 backdrop-blur-sm flex items-center justify-center opacity-0 translate-y-4 transition-all duration-300 hover:bg-zinc-800 hover:border-brand-500/30" style="pointer-events:none">
+        <i data-lucide="arrow-up" class="w-4 h-4 text-zinc-400"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ========== NAVBAR SCROLL EFFECT ==========
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                navbar.style.background = 'rgba(9, 9, 11, 0.85)';
+                navbar.style.backdropFilter = 'blur(24px)';
+                navbar.style.borderBottom = '1px solid rgba(63, 63, 70, 0.3)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = '1px solid transparent';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // ========== MOBILE MENU ==========
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ========== SCROLL REVEAL ==========
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ========== COUNTER ANIMATION ==========
+        const counterElements = document.querySelectorAll('[data-count]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    const suffix = entry.target.textContent.includes('+') ? '+' : '';
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        entry.target.textContent = Math.floor(current) + suffix;
+                    }, 25);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        counterElements.forEach(el => counterObserver.observe(el));
+
+        // ========== CONTACT FORM ==========
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+        const submitText = document.getElementById('submitText');
+        const submitIcon = document.getElementById('submitIcon');
+        const submitSpinner = document.getElementById('submitSpinner');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show loading
+            submitText.textContent = 'Sending...';
+            submitIcon.classList.add('hidden');
+            submitSpinner.classList.remove('hidden');
+
+            // Simulate send
+            setTimeout(() => {
+                submitText.textContent = 'Send Message';
+                submitIcon.classList.remove('hidden');
+                submitSpinner.classList.add('hidden');
+                contactForm.reset();
+
+                // Show toast
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+            }, 1500);
+        });
+
+        // ========== BACK TO TOP ==========
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 600) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========== SMOOTH SCROLL FOR NAV LINKS ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ========== ACTIVE NAV HIGHLIGHT ==========
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = '#a78bfa';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
