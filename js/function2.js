@@ -24,6 +24,14 @@
 // // iife function: immediate invoked function expression
 
 // difference between statement and expression
-(function total(a,b){
-    return a+b;
-})(100,200)
+// predefine functions 
+console.log(math.floor(math.random()*10000));
+console.log(math.SQRT2);
+console.log(math.PI);
+console.log(math.max(2,6,8,9,11,24));
+console.log(math.min(2,3,4,5,6,7,-21));
+console.log(math.pow(2,5));
+console.log(math.sqrt(625));
+console.log(math.E);
+console.log(math.sin(45));
+console.log(math.pow(5,5));

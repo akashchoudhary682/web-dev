@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blinkit Clone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* Header */
+header{
+    background:#ffffff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    color:#27ae60;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.search{
+    width:45%;
+}
+
+.search input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.menu{
+    display:flex;
+    gap:15px;
+}
+
+.menu button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.login{
+    background:#eee;
+}
+
+.cart{
+    background:#27ae60;
+    color:#fff;
+}
+
+/* Banner */
+.banner{
+    width:90%;
+    margin:20px auto;
+    background:#27ae60;
+    color:white;
+    text-align:center;
+    padding:50px;
+    border-radius:12px;
+}
+
+.banner h1{
+    font-size:40px;
+}
+
+.banner p{
+    margin-top:10px;
+}
+
+/* Categories */
+.categories{
+    width:90%;
+    margin:30px auto;
+}
+
+.categories h2{
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+.card img{
+    width:80px;
+    height:80px;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+.card button{
+    padding:8px 15px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    margin-top:40px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <div class="logo">blinkit</div>
+
+    <div class="search">
+        <input type="text" placeholder="Search for products...">
+    </div>
+
+    <div class="menu">
+        <button class="login">Login</button>
+        <button class="cart">🛒 Cart</button>
+    </div>
+</header>
+
+<section class="banner">
+    <h1>India's Last Minute App</h1>
+    <p>Groceries, Fruits, Vegetables, Snacks & More Delivered in Minutes.</p>
+</section>
+
+<section class="categories">
+    <h2>Shop by Category</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png">
+            <h3>Fruits</h3>
+            <button>Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png">
+            <h3>Vegetables</h3>
+            <button>Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2553/2553691.png">
+            <h3>Milk</h3>
+            <button>Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+            <h3>Snacks</h3>
+            <button>Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2935/2935394.png">
+            <h3>Beverages</h3>
+            <button>Add</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3050/3050158.png">
+            <h3>Bakery</h3>
+            <button>Add</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Blinkit Clone | HTML & CSS Project</p>
+</footer>
+
+</body>
+</html>

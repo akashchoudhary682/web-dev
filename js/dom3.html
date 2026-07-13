@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> 
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: white;
+        padding: 20px;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .circle {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .circle h1 {
+        color: white;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .buttons button {
+        height: 50px;
+        width: 110px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #333;
+        color: white;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .buttons button:hover {
+        transform: translateY(-2px);
+        background: #555;
+    }
+#btn{
+  background-color:green;
+}
+#btn2{
+  background-color:white;
+}
+#btn3{
+  background-color:yellow;
+}
+#btn4{
+  background-color:orange;
+}
+#btn5{
+  background-color:pink;
+}
+#btn6{
+  background-color:blue;
+}
+#btn7{
+  background-color:gray;
+}
+
+</style>
+<body>
+    <div class="container">
+        <div class="circle">
+            <h1 id="main_heading"></h1>
+        </div>
+
+        <div class="buttons">
+            <button id="btn"></button>
+            <button id="btn2"></button>
+            <button id="btn3"></button>
+            <button id="btn4"></button>
+            <button id="btn5"></button>
+            <button id="btn6"></button>
+            <button id="btn7"></button>
+        </div>
+    </div>
+</body>
+<script>
+    let h1 = document.getElementById("main_heading");
+    let circle = document.querySelector(".circle");
+    circle.style.backgroundColor = "red";
+
+    let btn = document.getElementById("btn");
+    btn.addEventListener("click", () => {
+        circle.style.backgroundColor = "green";
+    });
+
+    let btn2 = document.getElementById("btn2");
+    btn2.addEventListener("click", () => {
+        circle.style.backgroundColor = "white";
+    });
+ 
+    let btn3 = document.getElementById("btn3");
+    btn3.addEventListener("click", () => {
+        circle.style.backgroundColor = "yellow";
+    });
+
+    let btn4 = document.getElementById("btn4");
+    btn4.addEventListener("click", () => {
+        circle.style.backgroundColor = "orange";
+    });
+
+    let btn5 = document.getElementById("btn5");
+    btn5.addEventListener("click", () => {
+        circle.style.backgroundColor = "pink";
+    });
+
+     let btn6 = document.getElementById("btn6");
+    btn6.addEventListener("click", () => {
+        circle.style.backgroundColor = "blue";
+    });
+
+     let btn7 = document.getElementById("btn7");
+    btn7.addEventListener("click", () => {
+        circle.style.backgroundColor = "gray";
+    });
+</script>
+</html>

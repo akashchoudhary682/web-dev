@@ -3,63 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital byte solutions...</title>
+    <title>Mouse accuracy Game.</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>welcome to digital byte solutions...h1</h1>
-    <h2>welcome to digital byte solutions...h2</h2>
-    <h3>welcome to digital byte solutions...h3</h3>
-    <h4>welcome to digital byte solutions...h4</h4>
-    <h5>welcome to digital byte solutions...h5</h5>
-    <h6>welcome to digital byte solutions...h6</h6>
-    <p>digital byte solution is a loading provider of digital solutions.</p>
-    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.<br/> Ex neque adipisci vitae sit eum reprehenderit, ullam repellendus accusamus quas corrupti, impedit dignissimos vero quisquam sint laudantium illo similique, exercitationem labore quam! Ipsum, ex maxime.<hr/> Cumque quia rerum ducimus quas sapiente ea culpa accusantium tenetur quos!</p>
-    <!-- unorder list -->
 
-    <ul>
-        <li>aalo</li>
-        <li>pyaj</li>
-        <li>tamatar</li>
-        <li>gobhi</li>
-    </ul>
-    <!-- order list -->
-    <ol>
-        <li>aam</li>
-        <li>santra</li>
-        <li>kela</li>
-        <li>seb</li>
-    </ol>
-    <ol type="I">
-         <li>mango</li>
-        <li>orange</li>
-        <li>banana</li>
-        <li>apple</li>
-    </ol>
-    
-    <i>
-        <ol type="i">
-        <li>mango</li>
-        <li>orange</li>
-        <li>banana</li>
-        <li>apple</li>
-    </ol>
-    </i>
-    <br>
-    <p><u> this is the final pharagraph</u></p>
-    <p> this is <strong>the final</strong><b>paragraph</b>...</p>
-    <h1>H<sub>2</sub>0</h1>
-    <h1>a<sup>2</sup>+b<sup>2</sup></h1>
-    <h2>(a+b)<sup>2</sup>=a<sup>2</sup>+b<sup>2</sup>+2ab</h2>
-    <h2>H<sub>2</sub>So<sub>4</sub></o></h2>
-    <p>price= <strike>$10.99</strike>Free</p>
-    <p>price= <s>$20.99</s>Free</p>
-    <p>price= <del>$20.99</del> Free</p>
-     <img  src="data:image/png;base64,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"alt="profile"><br><br>
-        <span style="background-color: rgb(255, 111, 0);">this is a span tag</span>
-        <!-- span is the inline element:inline elements are those elements that do not
-          start anew line and takes size according to their content-->
-          <p style="background-color: aquamarine";>this is last heading tag</p>
-          <!-- paragraph is the block element:block element are those elements that
-           start on a new line and takes up the full width of their container -->
-        </body>
+    <div id="main">
+       <div id="panel">
+        <div id="ptop">
+           <div class="elem">
+            <h2>Hit</h2>
+            <div id="hitval" class="box"></div>
+           </div>
+           <div class="elem">
+            <h2>Timer</h2>
+            <div id ="timer" class="box"></div>
+           </div>
+           <div class="elem">
+            <h2>Score</h2>
+            <div id="scores" class="box">0</div>
+           </div> 
+        </div>
+        <div  id="pbtm">
+        </div>
+       </div> 
+    </div>
+  <script src="script.js"></script>
+</body>
 </html>

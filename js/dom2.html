@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom</title>
+</head>
+
+<body id ="body">
+    <div id="my_div">
+        this is parent div through html code
+    </div>
+</body>
+<script>
+    let body1=document.getElementById("body");
+    let h1=document.createElement("h1");
+    h1.innerHTML="this is my first h1 through js code";
+    body1.appendChild(h1);
+    // let div = document.createElement("div");
+    // div.innerHTML="this is my first div throughh js code";
+    // document.body.appendChild(div);
+
+    let.div=document.getElementById("my_div");
+    let new_div=document.createElement("div");
+    new_div.innerHTML="this is child div ";
+    div.appendChild(new_div);
+
+
+//update*******
+new_div.innerHTML="this is updated child div through js code";
+</script>
+
+</html>
