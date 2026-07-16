@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom3</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <main class="flex flex-col items-center justify-center min-h-screen w-full">
+    <!-- new h1 tag. -->
+    
+    <h1 id="h1" class="text-xl font-serif">This is h1!!</h1> 
+     <!-- button created -->
+    <div class="flex gap-4">
+    <button id="b1" class=" my-4 h-[50px] w-[100px] border-2 bg-green-500 rounded-md font-semibold"> Click Here!!</button> <!-- button, change color to green -->
+    <button id="b2" class=" my-4 h-[50px] w-[180px] border-2 rounded-md font-semibold"> Click Here again!!</button> <!-- Reset button, color to white -->
+    </div>    
+    <div id="div_color" class=" shadow-lg rounded-md my-5 w-[500px] h-[300px] border-2 border-black">
+        <!-- This div is for showing colors.  -->
+    </div>
+    <div class="flex flex-row gap-4 items-center">
+        <!-- buttons, hover and active class are used in css for creating click effect in html button, transition transform is use to make smooth transition in click effect --> 
+        <button id="btn1" class="hover:bg-violet-300 hover:shadow-inner transition-transform active:border-none active:scale-95 active:bg-violet-900 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-violet-500"></button>
+        <button id="btn2" class="hover:bg-indigo-200 hover:shadow-inner transition-transform active:scale-95 active:bg-indigo-900 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-indigo-300"></button>
+        <button id="btn3" class="hover:bg-blue-300 hover:shadow-inner transition-transform active:scale-95 active:bg-blue-900  flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-blue-600"></button>
+        <button id="btn4" class="hover:bg-green-300 hover:shadow-inner transition-transform active:scale-95 active:bg-green-800 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-green-500"></button>
+        <button id="btn5" class="hover:bg-yellow-200 active:border-0 transition-transform active:mt-4 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-yellow-500"></button>
+        <button id="btn6" class="hover:bg-orange-300 active:border-0  active:mt-4 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-orange-500"></button>
+        <button id="btn7" class="hover:bg-red-400 active:border-0  active:mt-4 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-red-500"></button>
+        <button id="btn8" class="hover:bg-gray-500 active:border-0  active:mt-4 flex drop-shadow-lg h-[50px] w-[100px] border-2 rounded-md bg-white"></button> 
+        <button id="btn9" class="hover:opacity-30 active:border-0 transition-transform active:mt-4 flex drop-shadow-lg items-center justify-center h-[50px] w-[100px] border-2 rounded-md font-semibold">Or dikhao!!</button>  
+    </div>
+    <!-- <h1>This is an example of mouse down.</h1> -->
+    
+    </main>
+</body>
+<script
+    let h1=document.getElementById("h1"); //h1 tag accessed using id name.
+    h1.style.backgroundColor="red"; //background of tag to red.
+
+    let b1=document.getElementById("b1");
+    b1.addEventListener('click',()=>{ //event listener to add an event on button so that it can perform certain action/properities mentioned inside the arrow function inside the listener.
+        h1.style.background="green"; //to change background of tag into green from red.
+    })
+
+    let b2=document.getElementById("b2");
+    b2.addEventListener('click',()=>{
+        h1.style.background="white";
+    })
+
+    let btn1=document.getElementById("btn1");
+    btn1.addEventListener('click',()=>{
+        div_color.style.background="violet";
+
+    })
+    let btn2=document.getElementById("btn2");
+    btn2.addEventListener('click',()=>{
+        div_color.style.background="indigo";
+    })
+    let btn3=document.getElementById("btn3");
+    btn3.addEventListener('click',()=>{
+        div_color.style.background="blue";
+    })
+    let btn4=document.getElementById("btn4");
+    btn4.addEventListener('click',()=>{
+        div_color.style.background="green";
+    })
+    let btn5=document.getElementById("btn5");
+    btn5.addEventListener('click',()=>{
+        div_color.style.background="yellow";
+    })
+    let btn6=document.getElementById("btn6");
+    btn6.addEventListener('click',()=>{
+        div_color.style.background="orange";
+    })
+    let btn7=document.getElementById("btn7");
+    btn7.addEventListener('click',()=>{
+        div_color.style.background="red";
+    })
+    let btn8=document.getElementById("btn8");
+    btn8.addEventListener('click',()=>{
+        div_color.style.background="white";
+        resetDiv();
+    })
+
+    /*let btn9=document.getElementById("btn9");
+    btn9.addEventListener("click",()=>{
+        div_color.style.backgroundImage="url('./media/laddu.jpg')"
+        div_color.style.backgroundRepeat= "no-repeat";
+        div_color.style.backgroundPosition= "center";
+        div_color.style.backgroundSize= "contain";
+    })
+    btn9.addEventListener("dblclick",()=>{
+        div_color.style.backgroundImage="url('./media/barfi.jpg')"
+        div_color.style.backgroundRepeat= "no-repeat";
+        div_color.style.backgroundPosition= "center";
+        div_color.style.backgroundSize= "contain";
+    })
+    btn9.addEventListener("mouseup",(e)=>{
+       // div_color.style.backgroundImage="url('./media/barfi.jpg')"
+        //div_color.style.backgroundRepeat= "no-repeat";
+        //div_color.style.backgroundPosition= "center";
+        //div_color.style.backgroundSize= "contain";
+        e.preventDefault();
+        div_color.innerHTML= "<video src='./media/MarvelxDC_v1.mp4' muted controls autoplay loop></video>"
+    })
+    btn9.addEventListener("mousedown",(e)=>{
+       // div_color.style.backgroundImage="url('./media/barfi.jpg')"
+        //div_color.style.backgroundRepeat= "no-repeat";
+        //div_color.style.backgroundPosition= "center";
+        //div_color.style.backgroundSize= "contain";
+        e.preventDefault();
+        div_color.innerHTML= "<h1>This is an example of mouse down.</h1>";
+    })
+    btn9.addEventListener("contextmenu",(e)=>{
+       // div_color.style.backgroundImage="url('./media/barfi.jpg')"
+        //div_color.style.backgroundRepeat= "no-repeat";
+        //div_color.style.backgroundPosition= "center";
+        //div_color.style.backgroundSize= "contain";
+        e.preventDefault();
+        div_color.innerHTML= "<h2>This is an example of context menu.</h2>";
+    })*/
+
+    let btn9 = document.getElementById("btn9"); // btn9 to access btn9 id
+    let div_color = document.getElementById("div_color"); // main div id.
+    let clickTimer = null; //to make difference btw single and dbl click.
+
+
+function resetDiv() {
+    //works as a reset option so that innerhtml content and background image value can become none again
+    div_color.innerHTML = ""; // inner html bcoz of video tag.
+    div_color.style.backgroundImage = "none"; // to make backgroundimage value=none
+}
+
+// 1. Handle Clicks (Separating Single and Double Click)
+btn9.addEventListener("click", (e) => { //event listener to add an event on button so that it can perform certain action/properities mentioned inside the arrow function inside the listener.
+    if (clickTimer) { //to separate single and dbl click time, it fires (if statement) only when (clicktimer=1) value.
+        clearTimeout(clickTimer); // clearTimeout kills the entire code of single click code if user do double click.
+        clickTimer = null; // to give clicktimer=0 value.
+        return; // Skip single click logic if it's a double click
+    }
+
+    clickTimer = setTimeout(() => { // setTimeout forces the browser to wait for 250 milliseconds so that the browser doesn't trigger the 
+                                    // single click function instantly and wait to see that either the user is doing single click or double click.
+        // Single Left Click Action
+        resetDiv(); //works as a reset option so that innerhtml content and background image value can become none again
+        //Properities of bacjground image.
+        div_color.style.backgroundImage = "url('./media/laddu.jpg')"; // background image from media folder.
+        div_color.style.backgroundRepeat = "no-repeat"; // backgrnd position center.
+        div_color.style.backgroundPosition = "center"; // backgrnd position center.
+        div_color.style.backgroundSize = "contain"; // backgrnd size whole div.
+        clickTimer = null; // clicktTimer=0.
+    }, 250); // 250ms delay gives the user time to double-click
+});
+
+// 2. Handle Double Click
+btn9.addEventListener("dblclick", () => { 
+    resetDiv(); //works as a reset option so that innerhtml content and background image value can become none again.
+    div_color.style.backgroundImage = "url('./media/barfi.jpg')"; // background image from media folder.
+    div_color.style.backgroundRepeat = "no-repeat"; // no repeat-> single pic on the whole div section. 
+    div_color.style.backgroundPosition = "center"; // backgrnd position center.
+    div_color.style.backgroundSize = "contain";// backgrnd size whole div.
+});
+
+// 3. Handle Right Click (Context Menu) 
+btn9.addEventListener("contextmenu", (e) => { // left click action
+    e.preventDefault(); // Prevents the default browser right-click menu
+    resetDiv(); //works as a reset option so that innerhtml content and background image value can become none again
+    div_color.innerHTML ="<video src='./media/MarvelxDC_v1.mp4' muted controls autoplay loop></video>"; // video tag to access video inside the div tag.
+    //innerHTML forces the video tag/ any tag of html to fire/ used inside JS.
+});
+
+
+
+    
+    
+
+
+</script>
+</html>

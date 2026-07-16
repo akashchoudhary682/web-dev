@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Digital Clock</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-layer layer-a"></div>
+    <div class="bg-layer layer-b"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <main class="container">
+    <div class="clock-card">
+      <div class="clock-top">
+        <div id="time-icon" class="time-icon" aria-hidden="true">
+          <!-- Icon is injected via JS -->
+        </div>
+      </div>
+
+      <div id="time" class="time">--:--:-- --</div>
+      <div id="date" class="date">Loading date...</div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

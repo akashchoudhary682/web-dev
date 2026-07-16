@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="120" fill="#05050A"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" stroke="url(#grad1)" stroke-width="16"/>
+  <path d="M256 128L330 202L256 276L182 202L256 128Z" stroke="url(#grad2)" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M256 276L330 350L256 424L182 350L256 276Z" stroke="url(#grad2)" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M182 202L256 276L182 350L108 276L182 202Z" stroke="url(#grad2)" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M330 202L404 276L330 350L256 276L330 202Z" stroke="url(#grad2)" stroke-width="24" stroke-linejoin="round"/>
+  <circle cx="108" cy="276" r="16" fill="#06B6D4"/>
+  <circle cx="404" cy="276" r="16" fill="#8B5CF6"/>
+  <circle cx="182" cy="202" r="16" fill="#4A7CFF"/>
+  <circle cx="330" cy="202" r="16" fill="#4A7CFF"/>
+  <circle cx="182" cy="350" r="16" fill="#06B6D4"/>
+  <circle cx="330" cy="350" r="16" fill="#8B5CF6"/>
+  <path d="M256 128V96" stroke="#4A7CFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 424V392" stroke="#8B5CF6" stroke-width="10" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="grad1" x1="72" y1="72" x2="440" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06B6D4"/>
+      <stop offset="0.5" stop-color="#4A7CFF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="grad2" x1="146" y1="128" x2="366" y2="424" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06B6D4"/>
+      <stop offset="0.5" stop-color="#4A7CFF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+</svg>
